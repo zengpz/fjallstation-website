@@ -17,6 +17,7 @@ The website has its own short text. It is not a copy of the README and the docum
 
 - `pages/data.md` is the short form of the data document.
 - `pages/episode.md` is one page for the two documents about `Env()`: the episode and the verifiable reward.
+- `pages/contact.md` is the contact page. Its link is the last one at the foot of each page. A click shows the email address (`static/contact.js`); the page holds the address in two parts, so a program that collects addresses does not find it.
 
 When a document of the repository changes, check its page here by hand.
 
@@ -54,6 +55,7 @@ You can also open `docs/index.html` in a browser. The links between the pages ar
 | `parts/` | the HTML of the box for the example data |
 | `static/style.css` | the style |
 | `static/examples.js` | the row of the calls: a click on a call shows its example data, and the text comes in step by step |
+| `static/contact.js` | the contact page: a click shows the email address |
 | `static/favicon.svg` | the icon |
 | `static/.nojekyll` | an empty file: GitHub Pages serves the files as they are |
 | `docs/` | the built website; `build.py` makes this folder again at each run |

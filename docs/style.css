@@ -120,7 +120,8 @@ td:last-child {
 
 /* A button with the look of a link. */
 .calls button,
-.example button {
+.example button,
+button.email {
   font: inherit;
   color: #0000ee;
   color: LinkText;

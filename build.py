@@ -71,7 +71,8 @@ def first_sentence(body: str) -> str:
     """The first sentence of a page as plain text, for the description of the page. A motto in italics does not count."""
     paragraph = re.search(r"<p>(?!<em>)(.*?)</p>", body, flags=re.S).group(1)
     text = html.unescape(re.sub(r"<[^>]+>", "", paragraph)).strip()
-    return re.match(r".+?[.!?](?=\s|$)", text, flags=re.S).group(0)
+    sentence = re.match(r".+?[.!?](?=\s|$)", text, flags=re.S)
+    return sentence.group(0) if sentence else text
 
 
 def part(name: str, data) -> str:
@@ -134,9 +135,11 @@ def build(repo: Path, out: Path) -> None:
     name = title_of(home)
     pages = {path.stem: path.read_text(encoding="utf-8") for path in sorted((HERE / "pages").glob("*.md"))}
 
-    links = [("index.html", "Home")]
-    links += [(f"{stem}.html", title_of(text)) for stem, text in pages.items()]
-    links += [(GITHUB, "GitHub"), (PYPI, "PyPI")]
+    # The line of links at the foot: the pages in the order of their names, the contact page last.
+    foot = [(f"{stem}.html", title_of(text)) for stem, text in pages.items()]
+    last = [link for link in foot if link[0] == "contact.html"]
+    links = [("index.html", "Home")] + [link for link in foot if link not in last]
+    links += [(GITHUB, "GitHub"), (PYPI, "PyPI")] + last
     nav = "&nbsp;·\n      ".join(f'<a href="{href}">{html.escape(label)}</a>' for href, label in links)
 
     def write(file: str, kind: str, title: str, description: str, body: str) -> None:

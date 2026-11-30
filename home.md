@@ -26,3 +26,5 @@ You need Python 3.10 or later and Docker. Then follow the [quick start](https://
 ---
 
 The code is on [GitHub](https://github.com/zengpz/fjallstation), and the package is on [PyPI](https://pypi.org/project/fjallstation/). The licence is Apache 2.0.
+
+For inquiries, use the [contact page](contact.html).
