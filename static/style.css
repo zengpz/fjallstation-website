@@ -1,0 +1,192 @@
+/* A plain page: the type and the colours of the browser, one narrow column. */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  line-height: 1.4;
+  font-size: 16px;
+  padding: 0 10px;
+  margin: 50px auto;
+  max-width: 650px;
+  overflow-wrap: break-word; /* a long name breaks before it leaves a small screen */
+}
+
+main {
+  margin: 70px auto 15px;
+}
+
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+/* The home page has smaller headings than a document page. */
+.home h1 {
+  font-size: 1.5em;
+  margin: 0.83em 0;
+}
+
+.home h2 {
+  font-size: 1.17em;
+  margin: 1em 0;
+}
+
+.home h3 {
+  font-size: 1em;
+  margin: 1.33em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+}
+
+/* Code: a little smaller, so that it has the weight of the text around it. */
+code {
+  font-size: 0.85em;
+}
+
+/* A long line scrolls in its box, the page does not. */
+pre {
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: #f6f6f6;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+/* Tables: lines between the rows only. */
+.table {
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 16px 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  border-bottom-color: #000;
+}
+
+/* A name in the first column stays in one piece, when the screen has the room. */
+@media (min-width: 600px) {
+  td:first-child code {
+    white-space: nowrap;
+  }
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+/* The home page: the titles in the list of the documents. */
+.home li > a:first-child {
+  font-style: italic;
+}
+
+/* The home page: the three calls in one row. A click on a call shows its example data. */
+.calls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.calls figure {
+  margin: 0;
+}
+
+.calls figcaption {
+  margin-top: 8px;
+}
+
+/* A button with the look of a link. */
+.calls button,
+.example button {
+  font: inherit;
+  color: #0000ee;
+  color: LinkText;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* The call that is open. */
+.calls button[aria-expanded="true"] {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* The line above the example: its name on the left, the arrows on the right. */
+.example p {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+.example p code {
+  font-size: 13px;
+}
+
+/* The example itself: a box of one fixed size, so the page does not move while the text comes in. */
+.example pre {
+  height: 24em;
+  margin: 0 0 20px;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: currentColor;
+}
+
+/* The text is complete: the cursor blinks. */
+.cursor.rest {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* On a small screen the calls stand one below the other. */
+@media (max-width: 625px) {
+  .calls {
+    grid-template-columns: 1fr;
+  }
+}
+
+footer {
+  margin: 60px auto 30px;
+  padding: 18px 10px 0;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The data folder – Fjällstation</title>
+  <meta name="description" content="All data is in one folder, the Färdkost folder.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The data folder – Fjällstation">
+  <meta property="og:description" content="All data is in one folder, the Färdkost folder.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <main>
+<h1 id="the-data-folder">The data folder</h1>
+<p>All data is in one folder, the Färdkost folder. Each of the three calls reads one part of it. The default folder is <code>./fardkost</code>.</p>
+<pre><code>fardkost/
+  corpus/&lt;set&gt;/part-*.parquet       text
+  instruct/&lt;set&gt;/part-*.parquet     chats
+  env/tasks-&lt;name&gt;/part-*.parquet   tasks of Env
+</code></pre>
+<p>A set is a folder with one or more Parquet part files. You can have many sets and any of the three parts.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>A row holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>corpus</code></td>
+<td><code>id</code>, <code>text</code>, <code>source</code></td>
+</tr>
+<tr>
+<td><code>instruct</code></td>
+<td><code>id</code>, <code>messages</code></td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td><code>id</code>, <code>prompt</code>, <code>model_name</code>, <code>spec</code> (the settings of the task), <code>reference_outputs</code> (the reference values) and, for some tasks, data files</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-example">The example</h2>
+<p><code>fjallstation example ./fardkost</code> copies a small example of this form into the folder: five texts, five chats and five tasks.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task id</th>
+<th>What the agent builds</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>example-heated-room</code></td>
+<td>a room as one heat capacity with a heater</td>
+<td>a small task with every number in the text</td>
+</tr>
+<tr>
+<td><code>example-heating-curve</code></td>
+<td>supply and return temperature setpoints with blocks of the Buildings library</td>
+<td>a task from a library model</td>
+</tr>
+<tr>
+<td><code>example-pid-controller</code></td>
+<td>a comparison of PID controllers of two libraries</td>
+<td>a task from a library model</td>
+</tr>
+<tr>
+<td><code>example-return-pipe</code></td>
+<td>the outlet temperature of a district-heating pipe</td>
+<td>a task from measured data</td>
+</tr>
+<tr>
+<td><code>example-heat-pump</code></td>
+<td>the electric energy of an air-to-water heat pump</td>
+<td>a task from measured data</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two tasks from measured data use open datasets under CC BY 4.0. The task text ends with the credit and says what was changed.</p>
+<ul>
+<li><code>example-return-pipe</code>: IMOS-SWIL District Heating Dataset, version 1.0.0, by K. Faghih Niresi, C. Møller Jensen, C. S. Kallesøe, R. Wisniewski and O. Fink (2026), <a href="https://doi.org/10.5281/zenodo.23127439">https://doi.org/10.5281/zenodo.23127439</a>.</li>
+<li><code>example-heat-pump</code>: High-Resolution Datasets of Thermal Dynamics, Heat Pump Operation, and Grid Interaction in Three Experimental Buildings, by J. Wachter and others, Karlsruhe Institute of Technology (2026), <a href="https://doi.org/10.5281/zenodo.21157950">https://doi.org/10.5281/zenodo.21157950</a>.</li>
+</ul>
+<h2 id="tasks-of-your-own">Tasks of your own</h2>
+<p>A task needs reference values. Take them from a reference model that you simulate in the task image, or from measured data. Then write the rows as a Parquet file into a folder <code>env/tasks-&lt;name&gt;</code>.</p>
+<p>The <a href="https://github.com/zengpz/fjallstation/blob/main/docs/data.md">full document</a> on GitHub has every column, the settings of a task, and the rules that the server checks.</p>
+<p><a href="index.html">← Back</a></p>
+  </main>
+  <footer>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>&nbsp;·
+      <a href="data.html">The data folder</a>&nbsp;·
+      <a href="episode.html">One episode, step by step</a>&nbsp;·
+      <a href="https://github.com/zengpz/fjallstation">GitHub</a>&nbsp;·
+      <a href="https://pypi.org/project/fjallstation/">PyPI</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One episode, step by step – Fjällstation</title>
+  <meta name="description" content="Each episode runs in an ephemeral Docker container: it starts fresh for one task, has no network, and is removed after the episode.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="One episode, step by step – Fjällstation">
+  <meta property="og:description" content="Each episode runs in an ephemeral Docker container: it starts fresh for one task, has no network, and is removed after the episode.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <main>
+<h1 id="one-episode-step-by-step">One episode, step by step</h1>
+<p>Each episode runs in an ephemeral Docker container: it starts fresh for one task, has no network, and is removed after the episode. <code>fjallstation.Env()</code> is a small client. It does four steps that any program can do, in any language.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>your program</td>
+<td><code>POST /v1/tasks/sample</code> to the server. The answer is the task file.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>your program</td>
+<td>Start a container of the task image and give it the task file: <code>fjallstation-task start</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>the agent</td>
+<td>Works in the container, in <code>/work</code>, as a normal user.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>your program</td>
+<td><code>fjallstation-task submit</code> in the container tries the model and prints the result file. Send it to the address in it. The answer holds the reward.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-first-episode-with-python">A first episode with Python</h2>
+<p>With the example data and the server of the quick start:</p>
+<pre><code class="language-python">import fjallstation
+
+env = fjallstation.Env()
+task = env.reset(&quot;example-heated-room&quot;)  # a task and a fresh container
+print(task.prompt)
+print(env.exec(&quot;omc --version&quot;).output)  # your agent works in the container
+
+model = &quot;&quot;&quot;
+model HeatedRoom
+  Real T(start = 10, fixed = true);
+  output Real T_room;
+equation
+  2e6*der(T) = 1500 - 100*T;
+  T_room = T;
+end HeatedRoom;
+&quot;&quot;&quot;
+result = env.step(model)                 # the container tries the model
+print(result.reward, result.feedback)    # 1.0 correct
+</code></pre>
+<h2 id="the-verifiable-reward">The verifiable reward</h2>
+<p>A program checks each submitted model: OpenModelica compiles and simulates it, and a fixed rule compares its outputs with reference values. The reward has two parts, and <code>env.step()</code> returns both.</p>
+<p>The OpenModelica part comes from the container and says how far the model got.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>The model</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>is empty, does not load, or uses a forbidden text</td>
+<td>0</td>
+</tr>
+<tr>
+<td>loads, and the check fails</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>checks, but the simulation fails or stops early</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>simulates to the stop time</td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scorer part comes from the server. The server compares each required output with the reference values at the fixed time steps. The model is correct when the error of every output is at or below the limit of the task.</p>
+<p><code>result.reward</code> is 1.0 for a correct model. For every other model it is the OpenModelica part.</p>
+<p>The container of the user simulates the model, and the server does not simulate it again. So the reward is a training signal, not a trusted score.</p>
+<p>The full documents are on GitHub. <a href="https://github.com/zengpz/fjallstation/blob/main/docs/protocol.md">One episode, step by step</a> has the same episode with a shell, who runs as whom, the server, and use on several machines. <a href="https://github.com/zengpz/fjallstation/blob/main/docs/scoring.md">The verifiable reward</a> has each status and the full rule.</p>
+<p><a href="index.html">← Back</a></p>
+  </main>
+  <footer>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>&nbsp;·
+      <a href="data.html">The data folder</a>&nbsp;·
+      <a href="episode.html">One episode, step by step</a>&nbsp;·
+      <a href="https://github.com/zengpz/fjallstation">GitHub</a>&nbsp;·
+      <a href="https://pypi.org/project/fjallstation/">PyPI</a>
+    </nav>
+  </footer>
+</body>
+</html>
