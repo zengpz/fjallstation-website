@@ -2,8 +2,6 @@
 
 The website of [Fjällstation](https://github.com/zengpz/fjallstation): <https://zengpz.github.io/fjallstation-website/>
 
-The look follows [mechanize.work](https://www.mechanize.work/).
-
 ## Change the site
 
 `home.md` is the home page. Each file in `pages/` is one more page.
