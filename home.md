@@ -10,14 +10,6 @@ Fjällstation distributes data and RLVR environments for large-scale LLM trainin
 
 Click a call to see its example data. For more, you bring the data: one folder in a [simple format](data.html).
 
-## Get started
-
-```bash
-pip install fjallstation
-```
-
-You need Python 3.10 or later and Docker. Then follow the [quick start](https://github.com/zengpz/fjallstation#quick-start) and run [a first episode](episode.html).
-
 ## Documents
 
 - [The data folder](data.html): the format and the examples of all three calls.
