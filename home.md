@@ -12,9 +12,7 @@ Click a call to see its example data. For more, you bring the data: one folder i
 
 ## Thrust
 
-Fjällstation maximises thrust: what one server gives each second at full load.
-
-Version 0.2.2, one server, data in memory: 169 RLVR tasks, 1.1 million texts or 1.6 million chats each second. Each version aims for more.
+Fjällstation maximises thrust: what one server gives each second at full load. Each version aims for more.
 
 ## Documents
 
