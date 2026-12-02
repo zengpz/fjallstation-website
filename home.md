@@ -12,7 +12,9 @@ Click a call to see its example data. For more, you bring the data: one folder i
 
 ## Thrust
 
-Fjällstation maximises thrust: what one server gives each second at full load. Each version aims for more.
+Fjällstation maximises thrust: what one server gives each second at full load.
+
+Each version aims for more.
 
 ## Documents
 
